@@ -1,0 +1,70 @@
+{
+	"schemaVersion": 1,
+	"monorepo": "agent-runtime-ts",
+	"repositories": {
+		"agent-harness-core": {
+			"repoGroup": "core",
+			"description": "Minimal framework kernel: TypeBox schema contracts, telemetry hooks, OpenAI/Azure AI adapters, and ReAct Agent loop",
+			"packages": ["schema", "telemetry", "ai", "agent"],
+			"extraPaths": ["scripts/check-layering.mjs"]
+		},
+		"agent-harness-server": {
+			"repoGroup": "server",
+			"description": "Multi-tenant/multi-user durable PostgreSQL session storage, S3/workspace/PG blob stores, worker cluster, and HTTP/SSE API",
+			"packages": ["session", "postgres", "blob-s3", "cluster", "server"],
+			"extraPaths": [
+				"scripts/check-layering.mjs",
+				"docs/sql/001_durable_core.sql",
+				"docs/sql/002_optional_pg_blobs.sql"
+			]
+		},
+		"agent-harness-local": {
+			"repoGroup": "local",
+			"description": "Upstream pi interactive local TUI engine and coding-agent CLI workspace",
+			"packages": ["tui", "coding-agent"],
+			"extraPaths": ["scripts/check-layering.mjs"]
+		},
+		"agent-harness-addons": {
+			"repoGroup": "addons",
+			"description": "Optional capability addons: Model Context Protocol (MCP) client/OAuth and QuickJS codemode sandbox",
+			"packages": ["mcp", "codemode"],
+			"extraPaths": ["scripts/check-layering.mjs"]
+		},
+		"agent-harness-web": {
+			"repoGroup": "web",
+			"description": "Zero-build multi-tenant browser SSE console and approval dashboard",
+			"packages": ["web"],
+			"extraPaths": ["scripts/check-layering.mjs"]
+		},
+		"create-agent-harness": {
+			"repoGroup": "cli",
+			"description": "Interactive and CLI project scaffolder assembling audit-clean delivery projects from local or split intranet repos",
+			"packages": ["create-harness"],
+			"extraPaths": ["scripts/check-layering.mjs", "registry/manifest.json"]
+		}
+	},
+	"presets": {
+		"local-tui": {
+			"description": "Local single-user interactive TUI coding agent (zero server/DB/cluster code)",
+			"roots": ["coding-agent"]
+		},
+		"server-sdk": {
+			"description": "Clean L0-L4 multi-tenant durable foundation (no packages/server HTTP shell) for building custom L5 SaaS APIs and domain modules",
+			"roots": ["cluster"],
+			"storages": ["postgres-s3", "postgres-workspace", "postgres-db-blob", "memory-dev"],
+			"optionalAddons": ["mcp", "codemode"]
+		},
+		"server-api": {
+			"description": "Multi-tenant/multi-user PostgreSQL + WorkerHost + HTTP/SSE API service (zero TUI/coding-agent code)",
+			"roots": ["server"],
+			"storages": ["postgres-s3", "postgres-workspace", "postgres-db-blob", "memory-dev"],
+			"optionalAddons": ["mcp", "codemode"]
+		},
+		"server-web": {
+			"description": "Full server-api stack plus built-in browser SSE console and approval UI",
+			"roots": ["server", "web"],
+			"storages": ["postgres-s3", "postgres-workspace", "postgres-db-blob", "memory-dev"],
+			"optionalAddons": ["mcp", "codemode"]
+		}
+	}
+}

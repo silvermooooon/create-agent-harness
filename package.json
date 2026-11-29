@@ -1,0 +1,28 @@
+{
+	"name": "create-agent-harness",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"create-agent-harness": "./dist/create-harness/src/cli.js"
+	},
+	"exports": {
+		"./create-harness": {
+			"types": "./dist/create-harness/src/index.d.ts",
+			"import": "./dist/create-harness/src/index.js"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit",
+		"check:layers": "node scripts/check-layering.mjs",
+		"check": "npm run typecheck && npm run check:layers",
+		"build": "tsc",
+		"create-harness": "node dist/create-harness/src/cli.js",
+		"clean": "rm -rf dist"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@types/node": "22.19.19",
+		"typescript": "5.9.3"
+	}
+}

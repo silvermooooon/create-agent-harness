@@ -1,0 +1,17 @@
+{
+	"name": "create-harness",
+	"layer": 5,
+	"repoGroup": "cli",
+	"description": "Zero-dependency interactive project scaffolder for local or multi-tenant server agent harnesses",
+	"internalDeps": [],
+	"externalDeps": {},
+	"devDeps": {},
+	"allowNodeBuiltins": true,
+	"allowDynamicImports": false,
+	"exports": {
+		"./create-harness": {
+			"types": "./dist/create-harness/src/index.d.ts",
+			"import": "./dist/create-harness/src/index.js"
+		}
+	}
+}
